@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 48" width="188" height="48" role="img" aria-label="Lingvex">
+  <path fill="#0E6E6E" d="M12 4h20a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10H20L8 46v-9.500A10 10 0 0 1 2 28V14A10 10 0 0 1 12 4z"/>
+  <path fill="none" stroke="#2EE6A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M11 16h20l-5-5M33 27H13l5 5"/>
+  <g fill="none" stroke="#0F1F1E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(54 0)">
+    <path d="M2 9v26"/>
+    <path d="M12 20v15M12 12.5v.1"/>
+    <path d="M22 35V20M22 25c3-7 14-7 14 1v9"/>
+    <path d="M60 20v17c0 8-10 9-14 5M60 27.500a7.5 7.5 0 1 0-15 0 7.5 7.5 0 0 0 15 0"/>
+    <path d="M70 20l7 15 7-15"/>
+    <path d="M94 27h15c0-10-15-10-15 1 0 8 9 9 14 5"/>
+    <path d="M118 20l12 15M130 20l-12 15"/>
+  </g>
+</svg>
