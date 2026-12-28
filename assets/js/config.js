@@ -11,7 +11,7 @@ window.LINGVEX_CONFIG = {
   legalName: "", // TODO: yuridik nom
 
   contacts: {
-    phone: "",       // TODO: "+998 XX XXX XX XX"
+    phone: "+998 77 000 22 00",
     phone2: "",      // TODO
     telegram: "",    // TODO: toʻliq havola, "https://t.me/..." (akkaunt yoki kanal)
     telegramBot: "", // TODO: "https://t.me/..._bot" — boʻlsa, buyurtma tugmalari shunga olib boradi
@@ -19,10 +19,10 @@ window.LINGVEX_CONFIG = {
     email: "",       // TODO
   },
 
-  address: { uz: "", ru: "", en: "" },  // TODO
-  landmark: { uz: "", ru: "", en: "" }, // TODO: moʻljal
-  hours: { uz: "", ru: "", en: "" },    // TODO: ish vaqti
-  mapUrl: "",                           // TODO: Yandex / Google xarita havolasi
+  address: { uz: "Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A", ru: "г. Ташкент, Чиланзарский р-н, ул.\u00a0Фуркат, 11А", en: "11A Furqat street, Chilanzar district, Tashkent" },
+  landmark: { uz: "“Xalqlar doʻstligi” metrosi", ru: "метро «Халклар дустлиги»", en: "Xalqlar Doʻstligi metro station" },
+  hours: { uz: "", ru: "", en: "" },    // TODO: ish vaqti (09:00–17:00? tasdiqlanmagan)
+  mapUrl: "https://yandex.uz/maps/?pt=69.24510,41.30813&z=17&l=map",
 
   // TODO: qabul qilinadigan toʻlov turlari, masalan ["Click", "Payme", "Naqd"].
   // Boʻsh boʻlsa, FAQda "menejer bilan kelishiladi" deb yoziladi.
