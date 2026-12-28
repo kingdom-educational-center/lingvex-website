@@ -21,7 +21,7 @@ window.LINGVEX_CONFIG = {
 
   address: { uz: "Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A", ru: "г. Ташкент, Чиланзарский р-н, ул.\u00a0Фуркат, 11А", en: "11A Furqat street, Chilanzar district, Tashkent" },
   landmark: { uz: "“Xalqlar doʻstligi” metrosi", ru: "метро «Халклар дустлиги»", en: "Xalqlar Doʻstligi metro station" },
-  hours: { uz: "", ru: "", en: "" },    // TODO: ish vaqti (09:00–17:00? tasdiqlanmagan)
+  hours: { uz: "Du–Ju 09:00–17:00", ru: "Пн–Пт 09:00–17:00", en: "Mon–Fri 09:00–17:00" },
   mapUrl: "https://yandex.uz/maps/?pt=69.24510,41.30813&z=17&l=map",
 
   // TODO: qabul qilinadigan toʻlov turlari, masalan ["Click", "Payme", "Naqd"].
