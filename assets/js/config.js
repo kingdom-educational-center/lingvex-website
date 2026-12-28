@@ -15,6 +15,7 @@ window.LINGVEX_CONFIG = {
     phone2: "",      // TODO
     telegram: "",    // TODO: toʻliq havola, "https://t.me/..." (akkaunt yoki kanal)
     telegramBot: "", // TODO: "https://t.me/..._bot" — boʻlsa, buyurtma tugmalari shunga olib boradi
+    whatsapp: "",    // TODO: "https://wa.me/998..."
     instagram: "",   // TODO: "https://instagram.com/..."
     email: "",       // TODO
   },
@@ -23,18 +24,20 @@ window.LINGVEX_CONFIG = {
   landmark: { uz: "“Xalqlar doʻstligi” metrosi", ru: "метро «Халклар дустлиги»", en: "Xalqlar Doʻstligi metro station" },
   hours: { uz: "Du–Ju 09:00–17:00", ru: "Пн–Пт 09:00–17:00", en: "Mon–Fri 09:00–17:00" },
   mapUrl: "https://yandex.uz/maps/?pt=69.24510,41.30813&z=17&l=map",
+  googleMapUrl: "https://www.google.com/maps/search/?api=1&query=41.30813,69.24510",
 
   // TODO: qabul qilinadigan toʻlov turlari, masalan ["Click", "Payme", "Naqd"].
   // Boʻsh boʻlsa, FAQda "menejer bilan kelishiladi" deb yoziladi.
   paymentMethods: [],
 
+  // Qoʻshimcha statistika kartalari (tillar, hujjat turlari va xizmatlar soni avtomatik chiqadi).
   // TODO: faqat haqiqiy raqamlar. Masalan:
   // { value: "0000", label: { uz: "...", ru: "...", en: "..." } }
   stats: [],
 
-  // TODO: faqat haqiqiy, ruxsat olingan sharhlar. Boʻsh boʻlsa boʻlim yashiriladi.
+  // TODO: faqat haqiqiy, ruxsat olingan sharhlar. Boʻsh boʻlsa boʻlim yashiriladi. Masalan:
   // { name: "...", text: { uz: "...", ru: "...", en: "..." } }
-  testimonials: [],
+  reviews: [],
 
   // Hujjat turlari (nomlari i18n.js ichida, id boʻyicha).
   documents: ["passport", "diploma", "civil", "criminal", "bank", "poa", "medical", "license"],

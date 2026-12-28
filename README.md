@@ -1,6 +1,6 @@
 # Lingvex — tarjima agentligi sayti
 
-Oddiy statik sayt: HTML, CSS va JavaScript. Build qadami va tashqi JS kutubxonalar yoʻq (faqat Google Fonts).
+Oddiy statik sayt: HTML, CSS va JavaScript. Build qadami va tashqi JS kutubxonalar yoʻq.
 
 ## Lokal ishga tushirish
 
@@ -13,19 +13,20 @@ python3 -m http.server 8000
 
 ```
 index.html              sahifa tuzilishi va SEO teglari
-assets/css/style.css    dizayn (rang va shrift tokenlari fayl boshida; qorongʻi rejim bor)
+assets/css/style.css    dizayn (tokenlar fayl boshida; bitta yorugʻ mavzu)
 assets/js/config.js     kontaktlar, narxlar, tillar, statistika, sharhlar, LEAD_ENDPOINT
 assets/js/i18n.js       barcha matnlar (uz / ru / en)
 assets/js/main.js       chizish, til almashtirish, kalkulyator, forma, JSON-LD
+assets/fonts/           Onest (woff2)
 assets/img/             logo.svg, logo-dark.svg, favicon.svg
 robots.txt, sitemap.xml domen aniqlangach tahrirlang
 ```
 
 ## Maʼlumotlarni tahrirlash (`assets/js/config.js`)
 
-- **Kontaktlar**: `contacts`, `address`, `landmark`, `hours`, `mapUrl`. Boʻsh qiymat saytda koʻrsatilmaydi. Telegram kiritilsa (`telegramBot` ustun), buyurtma tugmalari Telegramga olib boradi; boʻsh boʻlsa — saytdagi formaga.
+- **Kontaktlar**: `contacts`, `address`, `landmark`, `hours`, `mapUrl`, `googleMapUrl`. Boʻsh qiymat saytda koʻrsatilmaydi. Telegram kiritilsa (`telegramBot` ustun), buyurtma tugmalari Telegramga olib boradi; boʻsh boʻlsa — saytdagi formaga.
 - **Toʻlov turlari**: `paymentMethods` (FAQ javobida chiqadi).
-- **Statistika va sharhlar**: `stats`, `testimonials`. Boʻsh boʻlsa yashiriladi. Faqat haqiqiy maʼlumot yozing.
+- **Statistika va sharhlar**: `stats` (qoʻshimcha kartalar), `reviews`. `reviews` boʻsh boʻlsa boʻlim yashiriladi. Faqat haqiqiy maʼlumot yozing.
 - **Tillar**: `languages`.
 - **Hujjat turlari**: `documents` + `pricing.documents` + `i18n.js` dagi `documents.items` (uch tilda) + `main.js` dagi `ICONS` (belgi).
 - **Matnlar va FAQ**: `assets/js/i18n.js`.
@@ -51,10 +52,15 @@ Telegram bot tokenini hech qachon sayt kodiga yozmang.
 
 ## Brend
 
-- Ranglar: toʻq teal `#0E6E6E` (asosiy), mint `#2EE6A8` (urgʻu, toʻq fondagi tugmalar), fon `#F3F8F7`, matn `#0F1F1E`.
-- Shriftlar: Onest (sarlavhalar; kirillni qoʻllaydi), Inter (matn).
-- Karta radiusi 20px, yumshoq soyalar, dumaloq tugmalar.
+- Yorugʻ dizayn: oq fon, navbatlashuvchi boʻlimlar `#F3F7F7`, matn `#0F1F1E` / `#4D6361`.
+- Asosiy rang: toʻq teal `#0B4F4F` (tugmalar, toʻq panellar, footer); sarlavhadagi urgʻu `#0E8A7E` (faqat yirik matn va belgilar); mint `#2EE6A8` — faqat toʻq fondagi kichik belgilar. Logo: `logo.svg`, footerda `logo-dark.svg`.
+- Sarlavhada urgʻulanadigan soʻz `i18n.js` da `*yulduzcha*` bilan belgilanadi (`hero.title`).
+- Shrift: Onest 400–700, `assets/fonts/` da (OFL; lotin va kirill). Barcha tokenlar `style.css` boshida.
 - oʻ va gʻ uchun `ʻ` (U+02BB), tutuq belgisi uchun `ʼ`.
+
+## Statik matn (`index.html`)
+
+Birinchi chizishda siljish (CLS) boʻlmasligi uchun `index.html` ichida oʻzbekcha matn va roʻyxatlarning nusxasi bor; `main.js` uni `config.js` + `i18n.js` dan qayta chizadi. Kontakt, hujjat turi yoki oʻzbekcha matn oʻzgarsa, `index.html` dagi nusxani ham yangilang.
 
 ## Deploy
 

@@ -54,6 +54,11 @@
   /* ---------- icons ---------- */
 
   const ICONS = {
+    phone: "M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 6a2 2 0 0 1 2-2z",
+    clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+    pin: "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+    mail: "M3 6h18v12H3zM3 7l9 7 9-7",
+    whatsapp: "M4 20l1.500-4.500a8.5 8.5 0 1 1 3 3zM9 9c0 3 3 6 6 6l1-1.500-2-1-1 1c-1 0-2.500-1.500-2.500-2.500l1-1-1-2z",
     passport: "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM12 7a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM9 17.5h6",
     diploma: "M2 9l10-5 10 5-10 5zM6 11.5V16c3 2.500 9 2.500 12 0v-4.500M22 9v6",
     civil: "M9 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM9.5 5h5",
@@ -62,6 +67,12 @@
     poa: "M4 20h16M14.500 4.500l4 4L10 17H6v-4z",
     medical: "M9 4h6v5h5v6h-5v5H9v-5H4V9h5z",
     license: "M3 6h18v12H3zM7 10h4M7 14h3M16 9.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+    camera: "M4 8h4l2-3h4l2 3h4v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z",
+    tag: "M3 12V4h8l10 10-8 8zM7.5 8.5v.1",
+    check: "M5 12.500l4.500 4.500L19 7.500",
+    office: "M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2",
+    telegram: "M21 4L3 11l6 2 2 6 3-4 5 4zM9 13l12-9",
+    instagram: "M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7v.1",
     s0: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
     s1: "M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM8.5 14L7 21l5-2.500 5 2.500-1.500-7",
     s2: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18",
@@ -86,40 +97,64 @@
 
   function renderCtas() {
     $("#introCta").hidden = !telegramUrl; // without Telegram it would only link to itself
+    const hero = $("#heroTelegram");
+    hero.hidden = !telegramUrl;
+    if (telegramUrl) hero.href = telegramUrl;
     $$("[data-cta]").forEach((a) => {
       a.textContent = t(telegramUrl ? "cta.telegram" : "cta.order");
       if (telegramUrl) { a.href = telegramUrl; a.target = "_blank"; a.rel = "noopener"; }
     });
   }
 
-  function renderStats() {
-    const list = $("#statList");
-    list.hidden = !config.stats.length;
-    list.replaceChildren(...config.stats.map((s) =>
-      el("li", {}, el("strong", {}, s.value), el("span", {}, localized(s.label)))));
+  // hero facts: counts come from the config itself; extra ones only from config.stats
+  function renderFacts() {
+    const f = t("facts");
+    const facts = [
+      ["s2", config.languages.length, f.languages],
+      ["s0", config.documents.length, f.documents],
+      ["office", f.remote.value, f.remote.label],
+      ["s1", f.notary.value, f.notary.label],
+    ].concat(config.stats.map((s) => ["check", s.value, localized(s.label)]));
+    $("#factList").replaceChildren(...facts.map(([name, value, label]) =>
+      el("li", {}, icon(name), el("span", {}, el("strong", {}, String(value)), " ", el("small", {}, label)))));
+  }
+
+  // "*word*" in a heading marks the highlighted keyword
+  function renderHighlights() {
+    $$("[data-i18n-em]").forEach((node) => node.replaceChildren(
+      ...t(node.dataset.i18nEm).split("*").map((part, i) => (i % 2 ? el("em", {}, part) : part))));
   }
 
   function renderMock() {
-    $("#mockSteps").replaceChildren(...t("mock.steps").map((text, i) =>
-      el("li", { class: i === 0 ? "is-done" : i === 1 ? "is-active" : "" }, el("span", { class: "dot", "aria-hidden": "true" }), text)));
+    $("#mockSteps").replaceChildren(...t("mock.steps").map((step, i) =>
+      el("li", {},
+        el("span", { class: "flow__icon" }, icon(["camera", "tag", "check"][i])),
+        el("div", {}, el("strong", {}, step.title), el("span", {}, step.text)))));
   }
 
   function renderDocuments() {
     $("#docList").replaceChildren(...config.documents.map((id) => {
       const info = t("documents.items")[id];
       return el("li", {},
-        el("a", { href: "#calc", class: "card doc", "data-doc": id, onclick: () => selectDoc(id) },
-          el("span", { class: "chip" }, icon(id)),
+        el("a", { href: "#calc", class: "doc", "data-doc": id, onclick: () => selectDoc(id) },
+          el("span", { class: "tile" }, icon(ICONS[id] ? id : "s0")),
           el("span", { class: "doc__name" }, info.name),
-          el("span", { class: "doc__desc" }, info.desc)));
+          el("span", { class: "doc__desc" }, info.desc),
+          el("span", { class: "doc__more" }, t("documents.price"))));
     }));
   }
 
+  const SERVICE_ICONS = ["s0", "s1", "s2", "s3", "s4", "s5"];
+
   function renderServices() {
-    $("#serviceList").replaceChildren(...t("services.items").map((item, i) =>
-      el("li", { class: "card service" },
-        el("span", { class: "chip" }, icon("s" + i)),
-        el("div", {}, el("h3", {}, item.title), el("p", {}, item.text)))));
+    const items = t("services.items");
+    $("#serviceList").replaceChildren(...items.map((item, i) =>
+      el("li", {}, icon(SERVICE_ICONS[i]), el("h3", {}, item.title), el("p", {}, item.text))));
+    $("#panelList").replaceChildren(...items.map((item, i) => el("li", {}, icon(SERVICE_ICONS[i]), item.title)));
+  }
+
+  function renderBullets() {
+    $("#formBullets").replaceChildren(...t("form.bullets").map((text) => el("li", {}, icon("check"), text)));
   }
 
   function fillSelect(select, placeholder, options) {
@@ -143,8 +178,9 @@
 
   function renderSteps() {
     $("#stepList").replaceChildren(...t("how.items").map((item, i) =>
-      el("li", { class: "card" },
-        el("span", { class: "step__num", "aria-hidden": "true" }, String(i + 1)),
+      el("li", {},
+        el("div", { class: "step__art", "aria-hidden": "true" },
+          el("span", { class: "step__num" }, String(i + 1)), icon(["camera", "tag", "check"][i])),
         el("h3", {}, item.title),
         el("p", {}, item.text))));
   }
@@ -155,9 +191,9 @@
   }
 
   function renderReviews() {
-    $("#reviews").hidden = !config.testimonials.length;
-    $("#reviewList").replaceChildren(...config.testimonials.map((r) =>
-      el("li", { class: "card" },
+    $("#reviews").hidden = !config.reviews.length;
+    $("#reviewList").replaceChildren(...config.reviews.map((r) =>
+      el("li", {},
         el("blockquote", {}, typeof r.text === "string" ? r.text : localized(r.text)),
         el("p", { class: "review__name" }, r.name))));
   }
@@ -168,7 +204,7 @@
       ? t("faq.payKnown").replace("{methods}", config.paymentMethods.join(", "))
       : t("faq.payUnknown");
     $("#faqList").replaceChildren(...t("faq.items").map((item, i) => {
-      const details = el("details", { class: "card" }, el("summary", {}, item.q), el("p", {}, item.payment ? payment : item.a));
+      const details = el("details", {}, el("summary", {}, item.q), el("p", {}, item.payment ? payment : item.a));
       details.open = Boolean(open[i]);
       return details;
     }));
@@ -177,24 +213,51 @@
   // missing values are simply not rendered
   function renderContacts() {
     const handle = (url) => "@" + url.split("/").filter(Boolean).pop();
-    const row = (label, ...content) => el("div", { class: "contact" }, el("span", {}, label), ...content);
+    const row = (name, label, ...content) =>
+      el("div", { class: "contact" }, el("span", { class: "tile" }, icon(name)), el("div", {}, el("span", {}, label), ...content));
+    const hasMap = Boolean(config.mapUrl || config.googleMapUrl);
     const rows = [];
-    if (phones.length) rows.push(row(t("contacts.phone"), ...phones.map((p) => el("a", { href: telHref(p) }, p))));
-    if (contacts.telegramBot) rows.push(row(t("contacts.bot"), external(contacts.telegramBot, handle(contacts.telegramBot))));
-    if (contacts.telegram) rows.push(row("Telegram", external(contacts.telegram, handle(contacts.telegram))));
-    if (contacts.instagram) rows.push(row("Instagram", external(contacts.instagram, handle(contacts.instagram))));
-    if (contacts.email) rows.push(row("Email", el("a", { href: "mailto:" + contacts.email }, contacts.email)));
-    if (localized(config.address)) rows.push(row(t("contacts.address"), el("p", {}, localized(config.address))));
-    if (localized(config.landmark)) rows.push(row(t("contacts.landmark"), el("p", {}, localized(config.landmark))));
-    if (localized(config.hours)) rows.push(row(t("contacts.hours"), el("p", {}, localized(config.hours))));
-    if (config.mapUrl) rows.push(external(config.mapUrl, t("contacts.map"), "maplink"));
-    $("#contacts").replaceChildren(el("h3", {}, t("contacts.title")),
-      ...(rows.length ? rows : [el("p", { class: "soon" }, t("contacts.soon"))]));
+    if (phones.length) rows.push(row("phone", t("contacts.phone"), ...phones.map((p) => el("a", { href: telHref(p) }, p))));
+    if (contacts.telegramBot) rows.push(row("telegram", t("contacts.bot"), external(contacts.telegramBot, handle(contacts.telegramBot))));
+    if (contacts.telegram) rows.push(row("telegram", "Telegram", external(contacts.telegram, handle(contacts.telegram))));
+    if (contacts.whatsapp) rows.push(row("whatsapp", "WhatsApp", external(contacts.whatsapp, "WhatsApp")));
+    if (contacts.instagram) rows.push(row("instagram", "Instagram", external(contacts.instagram, handle(contacts.instagram))));
+    if (contacts.email) rows.push(row("mail", "Email", el("a", { href: "mailto:" + contacts.email }, contacts.email)));
+    if (localized(config.address)) {
+      rows.push(row("pin", t("contacts.address"), el("p", {}, localized(config.address)),
+        localized(config.landmark) ? el("p", { class: "contact__sub" }, t("contacts.landmark") + ": " + localized(config.landmark)) : null));
+    }
+    if (localized(config.hours)) rows.push(row("clock", t("contacts.hours"), el("p", {}, localized(config.hours))));
+    $("#contacts").replaceChildren(...(rows.length ? rows : [el("p", { class: "soon" }, t("contacts.soon"))]));
+    $("#mapCard").hidden = !hasMap;
+    [["#mapLink", config.mapUrl], ["#googleLink", config.googleMapUrl]].forEach(([id, url]) => {
+      $(id).hidden = !url;
+      if (url) $(id).href = url;
+    });
 
-    const links = phones.map((p) => el("a", { href: telHref(p) }, p))
-      .concat([["Telegram", contacts.telegram || contacts.telegramBot], ["Instagram", contacts.instagram]]
-        .filter(([, url]) => url).map(([label, url]) => external(url, label)));
-    $("#footerContacts").replaceChildren(...links.map((a) => el("li", {}, a)));
+    // top utility bar; messengers only when configured
+    const item = (name, cls, content) => el("li", { class: cls }, icon(name), content);
+    $("#topbarList").replaceChildren(...[
+      phones.length ? item("phone", "", el("a", { href: telHref(phones[0]) }, phones[0])) : null,
+      localized(config.hours) ? item("clock", "", el("span", {}, localized(config.hours))) : null,
+      localized(config.address) ? item("pin", "topbar__address", el("span", {}, localized(config.address))) : null,
+      telegramUrl ? item("telegram", "topbar__msg", external(telegramUrl, "Telegram")) : null,
+      contacts.whatsapp ? item("whatsapp", "topbar__msg", external(contacts.whatsapp, "WhatsApp")) : null,
+    ].filter(Boolean));
+
+    $("#askActions").replaceChildren(...[
+      phones.length ? el("a", { href: telHref(phones[0]), class: "btn btn--light" }, icon("phone"), t("ask.call")) : null,
+      telegramUrl ? external(telegramUrl, "Telegram", "btn btn--light") : null,
+      contacts.whatsapp ? external(contacts.whatsapp, "WhatsApp", "btn btn--light") : null,
+    ].filter(Boolean));
+    $("#ask").hidden = !phones.length && !telegramUrl && !contacts.whatsapp;
+
+    $("#footerContacts").replaceChildren(...phones.map((p) => el("li", {}, el("a", { href: telHref(p) }, p))));
+    const socials = [["telegram", "Telegram", contacts.telegram || contacts.telegramBot], ["whatsapp", "WhatsApp", contacts.whatsapp], ["instagram", "Instagram", contacts.instagram]]
+      .filter(([, , url]) => url);
+    $("#socialBlock").hidden = !socials.length;
+    $("#socials").replaceChildren(...socials.map(([name, label, url]) =>
+      el("li", {}, el("a", { href: url, target: "_blank", rel: "noopener", "aria-label": label }, icon(name)))));
   }
 
   function renderMeta() {
@@ -233,9 +296,11 @@
     $$("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n); });
     $$("[data-i18n-label]").forEach((node) => node.setAttribute("aria-label", t(node.dataset.i18nLabel)));
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    renderHighlights();
     renderCtas();
-    renderStats();
+    renderFacts();
     renderMock();
+    renderBullets();
     renderDocuments();
     renderServices();
     renderOptions();
@@ -314,15 +379,24 @@
 
   /* ---------- mobile bottom bar ---------- */
 
-  // hidden while the order form or footer is on screen, so it never covers them
+  // hidden while the hero CTA, order form, contacts or footer are on screen, so it never covers them
   if ("IntersectionObserver" in window) {
     const visible = new Map();
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
       $("#bar").classList.toggle("is-hidden", Array.from(visible.values()).some(Boolean));
+      // on small screens the round button must not sit on top of the order fields
+      $("#toTop").classList.toggle("is-muted", Boolean(visible.get($("#order"))));
     });
-    [$("#order"), $(".footer")].forEach((node) => observer.observe(node));
+    [$(".hero__actions"), $("#order"), $("#location"), $("#ask"), $(".footer")].forEach((node) => observer.observe(node));
+  } else {
+    $("#bar").classList.remove("is-hidden");
   }
+
+  const toTop = $("#toTop");
+  const toggleToTop = () => toTop.classList.toggle("is-visible", window.scrollY > 600);
+  window.addEventListener("scroll", toggleToTop, { passive: true });
+  toggleToTop();
 
   /* ---------- mobile menu ---------- */
 
@@ -334,7 +408,11 @@
     nav.classList.toggle("is-open", open);
   }
 
-  burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
+  burger.addEventListener("click", () => {
+    const open = burger.getAttribute("aria-expanded") !== "true";
+    setMenu(open);
+    if (open) $("a", nav).focus(); // the menu precedes the button in the DOM
+  });
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && burger.getAttribute("aria-expanded") === "true") {
@@ -486,6 +564,7 @@
     const button = $("#submitBtn");
     sending = true;
     button.disabled = true;
+    button.setAttribute("aria-busy", "true");
     button.textContent = t("form.sending");
     result = null;
     renderResult();
@@ -507,6 +586,7 @@
     clearTimeout(timer);
     sending = false;
     button.disabled = false;
+    button.removeAttribute("aria-busy");
     button.textContent = t("form.submit");
     if (ok) form.reset();
     finish(ok ? "ok" : "error", data);
@@ -514,4 +594,6 @@
 
   $("#year").textContent = new Date().getFullYear();
   render();
+  $("#submitBtn").disabled = false; // disabled in the HTML so the form cannot be sent without JS
+  document.documentElement.classList.remove("i18n-wait");
 })();
