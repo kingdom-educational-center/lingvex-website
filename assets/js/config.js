@@ -6,7 +6,7 @@ window.LINGVEX_CONFIG = {
   // Arizalar yuboriladigan server manzili (POST JSON). null boʻlsa, foydalanuvchiga
   // tayyor matnni Telegram / telefon orqali yuborish taklif qilinadi.
   // DIQQAT: bu yerga hech qachon bot token yozmang — fayl hammaga ochiq.
-  LEAD_ENDPOINT: null,
+  LEAD_ENDPOINT: "/leads/lingvex",
 
   legalName: "", // TODO: yuridik nom
 
