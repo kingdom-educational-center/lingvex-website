@@ -43,7 +43,7 @@
   }
 
   const telHref = (phone) => "tel:" + phone.replace(/[^\d+]/g, "");
-  const external = (href, text, cls) => el("a", { href, target: "_blank", rel: "noopener", class: cls || "" }, text);
+  const external = (href, text, cls) => el("a", { href, target: "_blank", rel: "noopener noreferrer", class: cls || "" }, text);
   const localized = (value) => (value && value[lang]) || "";
   const docName = (id) => t("documents.items")[id].name;
   const langName = (code) => {
@@ -170,6 +170,10 @@
     const langs = config.languages.map((l) => [l.code, l.name[lang]]);
     const firstRender = !$("#cLang").options.length;
     fillSelect($("#cDoc"), null, docs);
+    const firstSource = !$("#cFrom").options.length;
+    fillSelect($("#cFrom"), null, langs);
+    if (firstSource) $("#cFrom").value = "uz";
+    fillSelect($("#fFrom"), t("form.chooseLang"), langs);
     fillSelect($("#cLang"), null, langs);
     if (firstRender) $("#cLang").value = "en";
     fillSelect($("#fDoc"), t("form.chooseDoc"), docs);
@@ -257,7 +261,7 @@
       .filter(([, , url]) => url);
     $("#socialBlock").hidden = !socials.length;
     $("#socials").replaceChildren(...socials.map(([name, label, url]) =>
-      el("li", {}, el("a", { href: url, target: "_blank", rel: "noopener", "aria-label": label }, icon(name)))));
+      el("li", {}, el("a", { href: url, target: "_blank", rel: "noopener noreferrer", "aria-label": label }, icon(name)))));
   }
 
   function renderMeta() {
@@ -268,6 +272,9 @@
     $('meta[property="og:title"]').content = meta.title;
     $('meta[property="og:description"]').content = meta.description;
     $('meta[property="og:locale"]').content = meta.ogLocale;
+    const canonicalUrl = "https://kingdom-educational-center.github.io/lingvex-website/" + (lang === "uz" ? "" : "?lang=" + lang);
+    $('link[rel="canonical"]').href = canonicalUrl;
+    $('meta[property="og:url"]').content = canonicalUrl;
     renderJsonLd(meta);
   }
 
@@ -291,28 +298,40 @@
     $("#jsonld").textContent = JSON.stringify(data);
   }
 
-  function render() {
+  function render(initial = false) {
     renderMeta();
-    $$("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n); });
+    $$("[data-i18n]").forEach((node) => { const value = t(node.dataset.i18n); if (node.textContent !== value) node.textContent = value; });
     $$("[data-i18n-label]").forEach((node) => node.setAttribute("aria-label", t(node.dataset.i18nLabel)));
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    renderHighlights();
-    renderCtas();
-    renderFacts();
-    renderMock();
-    renderBullets();
-    renderDocuments();
-    renderServices();
-    renderOptions();
-    renderCalc();
-    renderSteps();
-    renderLanguages();
-    renderReviews();
-    renderFaq();
-    renderContacts();
-    Object.keys(errors).forEach(showError);
-    if (sending) $("#submitBtn").textContent = t("form.sending");
-    renderResult();
+    const tasks = [
+      () => { renderHighlights(); },
+      () => { renderCtas(); },
+      () => { renderFacts(); },
+      () => { renderMock(); },
+      () => { renderBullets(); },
+      () => { renderDocuments(); },
+      () => { renderServices(); },
+      () => { renderOptions(); },
+      () => { renderCalc(); },
+      () => { renderSteps(); },
+      () => { renderLanguages(); },
+      () => { renderReviews(); },
+      () => { renderFaq(); },
+      () => { renderContacts(); }
+    ];
+    const finish = () => {
+      Object.keys(errors).forEach(showError);
+      if (sending) $("#submitBtn").textContent = t("form.sending");
+      renderResult();
+    };
+    if (!initial) { tasks.forEach(task => task()); finish(); return; }
+    return (async () => {
+      for (const task of tasks) {
+        await (globalThis.scheduler?.yield ? scheduler.yield() : new Promise(resolve => setTimeout(resolve, 0)));
+        task();
+      }
+      finish();
+    })();
   }
 
   function setLang(next) {
@@ -335,6 +354,7 @@
   function calcState() {
     return {
       doc: $("#cDoc").value,
+      from: $("#cFrom").value,
       lang: $("#cLang").value,
       qty: Math.min(100, Math.max(1, parseInt($("#cQty").value, 10) || 1)),
       urgency: ($('input[name="urgency"]:checked') || {}).value || "standard",
@@ -367,6 +387,7 @@
   $("#calcSend").addEventListener("click", () => {
     const s = calcState();
     $("#fDoc").value = s.doc;
+    $("#fFrom").value = s.from;
     $("#fLang").value = s.lang;
     setError("doc", null);
     $("#fComment").value = t("calc.summary")
@@ -471,9 +492,9 @@
 
   function validate() {
     const valid = {
-      name: fields.name.value.trim().length >= 2,
+      name: fields.name.value.trim().length >= 2 && fields.name.value.trim().length <= 80,
       phone: phoneDigits(fields.phone.value).length === 9,
-      doc: fields.doc.value !== "",
+      doc: config.documents.includes(fields.doc.value) || fields.doc.value === "other",
     };
     Object.entries(valid).forEach(([name, ok]) => setError(name, ok ? null : ERROR_KEYS[name]));
     const firstBad = Object.keys(valid).find((name) => !valid[name]);
@@ -542,6 +563,32 @@
     $("#formResult").scrollIntoView({ block: "nearest" });
   }
 
+  // Public lead forms only. Static GitHub Pages cannot receive POST requests.
+  // Reject untrusted targets and redirects, never treat an HTML SPA fallback as success.
+  function leadEndpoint() {
+    if (!config.LEAD_ENDPOINT || location.hostname.endsWith(".github.io")) return null;
+    try {
+      const url = new URL(config.LEAD_ENDPOINT, location.href);
+      if (url.origin !== location.origin || url.username || url.password || url.search || url.hash) return null;
+      if (url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname))) return null;
+      return url.pathname;
+    } catch { return null; }
+  }
+
+  async function acceptedLead(response) {
+    if (!response.ok || response.redirected) return false;
+    if (response.status === 204) return true;
+    const type = response.headers?.get("content-type") || "";
+    if (type.includes("text/html")) return false;
+    if (type.includes("json")) {
+      try {
+        const data = await response.json();
+        if (data && (data.ok === false || data.success === false || data.error)) return false;
+      } catch { return false; }
+    }
+    return true;
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending || !validate()) return;
@@ -553,13 +600,14 @@
       name: fields.name.value.trim(),
       phone: "+998" + phoneDigits(fields.phone.value),
       document: fields.doc.value,
-      language: $("#fLang").value,
-      comment: $("#fComment").value.trim(),
+      language: config.languages.some(l => l.code === $("#fLang").value) ? $("#fLang").value : "",
+      comment: [config.languages.some(l => l.code === $("#fFrom").value) ? "Source language: " + $("#fFrom").value : "", $("#fComment").value.trim()].filter(Boolean).join("\n"),
       lang,
       source: "website",
     };
 
-    if (!config.LEAD_ENDPOINT) { finish("manual", data); return; }
+    const endpoint = leadEndpoint();
+    if (!endpoint) { finish("manual", data); return; }
 
     const button = $("#submitBtn");
     sending = true;
@@ -573,13 +621,17 @@
     const timer = setTimeout(() => controller.abort(), 15000);
     let ok = false;
     try {
-      const response = await fetch(config.LEAD_ENDPOINT, {
+      const response = await fetch(endpoint, {
+        redirect: "error",
+        credentials: "omit",
+        cache: "no-store",
+        referrerPolicy: "no-referrer",
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
         signal: controller.signal,
       });
-      ok = response.ok;
+      ok = await acceptedLead(response);
     } catch (e) {
       ok = false;
     }
@@ -593,7 +645,8 @@
   });
 
   $("#year").textContent = new Date().getFullYear();
-  render();
-  $("#submitBtn").disabled = false; // disabled in the HTML so the form cannot be sent without JS
-  document.documentElement.classList.remove("i18n-wait");
+  render(true).then(() => {
+    $("#submitBtn").disabled = false; // disabled in the HTML so the form cannot be sent without JS
+    document.documentElement.classList.remove("i18n-wait");
+  });
 })();

@@ -414,3 +414,5 @@ window.LINGVEX_I18N = {
     footer: { contacts: "Our contacts", social: "Social media", tagline: "Document translation from your phone." },
   },
 };
+
+for (const [lang, labels] of Object.entries({uz:["Qaysi tildan","Qaysi tilga"],ru:["С какого языка","На какой язык"],en:["Source language","Target language"]})) { window.LINGVEX_I18N[lang].calc.fromNew=labels[0]; window.LINGVEX_I18N[lang].calc.toNew=labels[1]; }

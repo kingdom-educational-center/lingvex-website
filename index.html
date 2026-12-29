@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="uz"><head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://yandex.uz; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lingvex — hujjatlar tarjimasi telefoningizdan | Toshkent</title>
   <meta name="description" content="Pasport, diplom, guvohnoma va viza hujjatlarini tarjima qilish: rasmini yuboring, narx va muddatni oling. Notarial tasdiq va apostil.">
@@ -9,7 +11,12 @@
   <meta property="og:title" content="Lingvex — hujjatlar tarjimasi telefoningizdan | Toshkent">
   <meta property="og:description" content="Pasport, diplom, guvohnoma va viza hujjatlarini tarjima qilish: rasmini yuboring, narx va muddatni oling. Notarial tasdiq va apostil.">
   <meta property="og:locale" content="uz_UZ">
-  <!-- TODO: domen aniqlangach og:url, og:image (1200x630 PNG) va canonical qoʻshing -->
+  <link rel="canonical" href="https://kingdom-educational-center.github.io/lingvex-website/">
+  <meta property="og:url" content="https://kingdom-educational-center.github.io/lingvex-website/">
+  <link rel="alternate" hreflang="uz" href="https://kingdom-educational-center.github.io/lingvex-website/?lang=uz">
+  <link rel="alternate" hreflang="ru" href="https://kingdom-educational-center.github.io/lingvex-website/?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://kingdom-educational-center.github.io/lingvex-website/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://kingdom-educational-center.github.io/lingvex-website/">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0B4F4F">
   <meta name="color-scheme" content="light">
@@ -22,14 +29,8 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin="">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script>
-    /* The static text below is Uzbek. For ru/en hide the page until main.js has translated it (no flash, no layout shift). */
-    (function (d) {
-      var l = new URLSearchParams(location.search).get("lang");
-      try { l = l || localStorage.getItem("lingvex.lang"); } catch (e) {}
-      if (l === "ru" || l === "en") { d.classList.add("i18n-wait"); setTimeout(function () { d.classList.remove("i18n-wait"); }, 3000); }
-    })(document.documentElement);
-  </script>
+  <link rel="stylesheet" href="assets/css/redesign.css">
+  <script src="assets/js/bootstrap.js"></script>
   <script src="assets/js/config.js" defer=""></script>
   <script src="assets/js/i18n.js" defer=""></script>
   <script src="assets/js/main.js" defer=""></script>
@@ -79,23 +80,53 @@
           <p class="hero__text" data-i18n="hero.text">Hujjatni suratga olib yuboring: narx va muddatni aytamiz, tasdiqlasangiz — rasmiy tarjimani tayyorlaymiz.</p>
           <ul class="facts" id="factList"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"></path></svg><span><strong>17</strong> <small>tarjima tili</small></span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"></path></svg><span><strong>8</strong> <small>hujjat turi</small></span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"></path></svg><span><strong>Ofisga</strong> <small>kelmasdan</small></span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM8.5 14L7 21l5-2.500 5 2.500-1.500-7"></path></svg><span><strong>Notarial</strong> <small>tasdiq</small></span></li></ul>
           <div class="hero__actions">
-            <a class="btn btn--primary btn--big" href="#calc"><span data-i18n="cta.calc">Narxni hisoblash</span><small data-i18n="hero.calcSub">Hujjat, til va muddatni tanlang</small></a>
-            <a class="btn btn--outline btn--big" href="#order" data-i18n="hero.leave">Buyurtma qoldirish</a>
-            <a class="btn btn--outline btn--big" id="heroTelegram" target="_blank" rel="noopener" data-i18n="cta.telegram" hidden="">Telegram orqali buyurtma</a>
+            <a class="btn btn--primary" href="#order" data-i18n="hero.leave">Buyurtma qoldirish</a>
+            <a class="btn btn--outline btn--big" id="heroTelegram" target="_blank" rel="noopener noreferrer" data-i18n="cta.telegram" hidden="">Telegram orqali buyurtma</a>
           </div>
         </div>
-        <div class="panel">
-          <div class="phone-mock">
-            <div class="phone-mock__screen">
-              <div class="phone-mock__notch" aria-hidden="true"></div>
-              <div class="mock__app" aria-hidden="true"><img src="assets/img/icon-192.png" alt="" width="32" height="32"><span>Lingvex</span></div>
-              <p class="mock__head" data-i18n="mock.title">Uch qadam, bitta telefon</p>
-              <ol class="flow" id="mockSteps"><li><span class="flow__icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"></path></svg></span><div><strong>Suratga oling</strong><span>Hujjat rasmini yuboring</span></div></li><li><span class="flow__icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5v.1"></path></svg></span><div><strong>Narxni oling</strong><span>Narx va muddatni aytamiz</span></div></li><li><span class="flow__icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span><div><strong>Tayyor</strong><span>Tarjimani qabul qiling</span></div></li></ol>
-              <p class="mock__note" data-i18n="mock.note">Ofisga kelmasdan boshlash mumkin</p>
+    <section class="hero-calc" id="calc">
+      <div class="calc-shell">
+        <header class="head">
+          <h2 data-i18n="calc.title">Narxni hisoblang</h2>
+          <p data-i18n="calc.sub">Hujjat, til va muddatni tanlang.</p>
+        </header>
+        <div class="calc">
+          <form id="calcForm" class="calc__form">
+            <div class="field">
+              <label for="cDoc" data-i18n="calc.doc">Hujjat turi</label>
+              <select id="cDoc"><option value="passport">Pasport / ID karta</option><option value="diploma">Diplom va baholar ilovasi</option><option value="civil">Tugʻilganlik / nikoh guvohnomasi</option><option value="criminal">Sudlanmaganlik maʼlumotnomasi</option><option value="bank">Bank koʻchirmasi</option><option value="poa">Ishonchnoma</option><option value="medical">Tibbiy hujjatlar</option><option value="license">Haydovchilik guvohnomasi</option><option value="other">Boshqa hujjat</option></select>
             </div>
+            <div class="field">
+              <label for="cFrom" data-i18n="calc.fromNew">Qaysi tildan</label><select id="cFrom"></select></div><div class="field"><label for="cLang" data-i18n="calc.toNew">Qaysi tilga</label>
+              <select id="cLang"><option value="uz">Oʻzbek</option><option value="ru">Rus</option><option value="en" selected="">Ingliz</option><option value="de">Nemis</option><option value="fr">Fransuz</option><option value="es">Ispan</option><option value="it">Italyan</option><option value="tr">Turk</option><option value="ar">Arab</option><option value="zh">Xitoy</option><option value="ko">Koreys</option><option value="ja">Yapon</option><option value="kk">Qozoq</option><option value="ky">Qirgʻiz</option><option value="tg">Tojik</option><option value="pl">Polyak</option><option value="cs">Chex</option></select>
+            </div>
+            <div class="field">
+              <label for="cQty" data-i18n="calc.qty">Hujjatlar soni</label>
+              <input id="cQty" type="number" min="1" max="100" value="1" inputmode="numeric">
+            </div>
+            <fieldset class="field seg">
+              <legend data-i18n="calc.urgency">Muddat</legend>
+              <div>
+                <label><input type="radio" name="urgency" value="standard" checked=""><span data-i18n="calc.urgencyItems.standard">Oddiy</span></label>
+                <label><input type="radio" name="urgency" value="urgent"><span data-i18n="calc.urgencyItems.urgent">Shoshilinch</span></label>
+                <label><input type="radio" name="urgency" value="sameday"><span data-i18n="calc.urgencyItems.sameday">Shu kuni</span></label>
+              </div>
+            </fieldset>
+            <label class="switch"><input type="checkbox" id="cNotary" role="switch"><span class="switch__track" aria-hidden="true"></span><span data-i18n="calc.notary">Notarial tasdiq bilan</span></label>
+          </form>
+          <div class="calc__result">
+            <div role="status" aria-live="polite">
+              <p class="calc__label" id="calcLabel" data-i18n="calc.result" hidden="">Taxminiy narx</p>
+              <p class="calc__value" id="calcValue">Narx soʻrov boʻyicha</p>
+              <p class="calc__hint" id="calcHint" data-i18n="calc.onRequestText">Hujjat rasmini yuboring — aniq narx va muddatni aytamiz.</p>
+            </div>
+            <a class="btn btn--primary btn--block" href="#order" id="calcSend" data-i18n="calc.send">Shu hisob bilan ariza qoldirish</a>
+            <p class="calc__note" data-i18n="calc.disclaimer">Yakuniy narx hujjat koʻrilgach menejer tomonidan tasdiqlanadi.</p>
           </div>
-          <ul class="panel__list" id="panelList" data-i18n-label="hero.panel" aria-label="Xizmat turlari"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"></path></svg>Yozma tarjima</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM8.5 14L7 21l5-2.500 5 2.500-1.500-7"></path></svg>Notarial tasdiqlangan tarjima</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"></path></svg>Apostil va legalizatsiya</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"></path></svg>Viza, oʻqish va ish paketlari</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-12h-6z"></path></svg>Shoshilinch tarjima</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>Ogʻzaki tarjimon</li></ul>
         </div>
+      </div>
+    </section>
+
       </div>
     </section>
 
@@ -144,49 +175,18 @@
       </div>
     </section>
 
-    <section class="section" id="calc">
-      <div class="container">
-        <header class="head">
-          <h2 data-i18n="calc.title">Narxni hisoblang</h2>
-          <p data-i18n="calc.sub">Hujjat, til va muddatni tanlang.</p>
-        </header>
-        <div class="calc">
-          <form id="calcForm" class="calc__form">
-            <div class="field">
-              <label for="cDoc" data-i18n="calc.doc">Hujjat turi</label>
-              <select id="cDoc"><option value="passport">Pasport / ID karta</option><option value="diploma">Diplom va baholar ilovasi</option><option value="civil">Tugʻilganlik / nikoh guvohnomasi</option><option value="criminal">Sudlanmaganlik maʼlumotnomasi</option><option value="bank">Bank koʻchirmasi</option><option value="poa">Ishonchnoma</option><option value="medical">Tibbiy hujjatlar</option><option value="license">Haydovchilik guvohnomasi</option><option value="other">Boshqa hujjat</option></select>
+    <div class="container process-illustration" hidden aria-hidden="true">        <div class="panel">
+          <div class="phone-mock">
+            <div class="phone-mock__screen">
+              <div class="phone-mock__notch" aria-hidden="true"></div>
+              <div class="mock__app" aria-hidden="true"><img src="assets/img/icon-192.png" alt="" width="32" height="32"><span>Lingvex</span></div>
+              <p class="mock__head" data-i18n="mock.title">Uch qadam, bitta telefon</p>
+              <ol class="flow" id="mockSteps"><li><span class="flow__icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"></path></svg></span><div><strong>Suratga oling</strong><span>Hujjat rasmini yuboring</span></div></li><li><span class="flow__icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5v.1"></path></svg></span><div><strong>Narxni oling</strong><span>Narx va muddatni aytamiz</span></div></li><li><span class="flow__icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span><div><strong>Tayyor</strong><span>Tarjimani qabul qiling</span></div></li></ol>
+              <p class="mock__note" data-i18n="mock.note">Ofisga kelmasdan boshlash mumkin</p>
             </div>
-            <div class="field">
-              <label for="cLang" data-i18n="calc.lang">Til</label>
-              <select id="cLang"><option value="uz">Oʻzbek</option><option value="ru">Rus</option><option value="en" selected="">Ingliz</option><option value="de">Nemis</option><option value="fr">Fransuz</option><option value="es">Ispan</option><option value="it">Italyan</option><option value="tr">Turk</option><option value="ar">Arab</option><option value="zh">Xitoy</option><option value="ko">Koreys</option><option value="ja">Yapon</option><option value="kk">Qozoq</option><option value="ky">Qirgʻiz</option><option value="tg">Tojik</option><option value="pl">Polyak</option><option value="cs">Chex</option></select>
-            </div>
-            <div class="field">
-              <label for="cQty" data-i18n="calc.qty">Hujjatlar soni</label>
-              <input id="cQty" type="number" min="1" max="100" value="1" inputmode="numeric">
-            </div>
-            <fieldset class="field seg">
-              <legend data-i18n="calc.urgency">Muddat</legend>
-              <div>
-                <label><input type="radio" name="urgency" value="standard" checked=""><span data-i18n="calc.urgencyItems.standard">Oddiy</span></label>
-                <label><input type="radio" name="urgency" value="urgent"><span data-i18n="calc.urgencyItems.urgent">Shoshilinch</span></label>
-                <label><input type="radio" name="urgency" value="sameday"><span data-i18n="calc.urgencyItems.sameday">Shu kuni</span></label>
-              </div>
-            </fieldset>
-            <label class="switch"><input type="checkbox" id="cNotary" role="switch"><span class="switch__track" aria-hidden="true"></span><span data-i18n="calc.notary">Notarial tasdiq bilan</span></label>
-          </form>
-          <div class="calc__result">
-            <div role="status" aria-live="polite">
-              <p class="calc__label" id="calcLabel" data-i18n="calc.result" hidden="">Taxminiy narx</p>
-              <p class="calc__value" id="calcValue">Narx soʻrov boʻyicha</p>
-              <p class="calc__hint" id="calcHint" data-i18n="calc.onRequestText">Hujjat rasmini yuboring — aniq narx va muddatni aytamiz.</p>
-            </div>
-            <a class="btn btn--primary btn--block" href="#order" id="calcSend" data-i18n="calc.send">Shu hisob bilan ariza qoldirish</a>
-            <p class="calc__note" data-i18n="calc.disclaimer">Yakuniy narx hujjat koʻrilgach menejer tomonidan tasdiqlanadi.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
+          <ul class="panel__list" id="panelList" data-i18n-label="hero.panel" aria-label="Xizmat turlari"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"></path></svg>Yozma tarjima</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM8.5 14L7 21l5-2.500 5 2.500-1.500-7"></path></svg>Notarial tasdiqlangan tarjima</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"></path></svg>Apostil va legalizatsiya</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"></path></svg>Viza, oʻqish va ish paketlari</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h6l-1 9 9-12h-6z"></path></svg>Shoshilinch tarjima</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>Ogʻzaki tarjimon</li></ul>
+        </div></div>
     <section class="section" id="reviews" hidden="">
       <div class="container">
         <header class="head">
@@ -212,15 +212,15 @@
           <address class="contacts" id="contacts"><div class="contact"><span class="tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 6a2 2 0 0 1 2-2z"></path></svg></span><div><span>Telefon</span><a href="tel:+998770002200">+998 77 000 22 00</a></div></div><div class="contact"><span class="tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"></path></svg></span><div><span>Manzil</span><p>Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A</p><p class="contact__sub">Moʻljal: “Xalqlar doʻstligi” metrosi</p></div></div><div class="contact"><span class="tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"></path></svg></span><div><span>Ish vaqti</span><p>Du–Ju 09:00–17:00</p></div></div></address>
           <div class="maps" id="mapCard">
             <p data-i18n="contacts.map">Xaritada ochish</p>
-            <a id="googleLink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=41.30813,69.24510"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"></path></svg>Google Maps</a>
-            <a id="mapLink" target="_blank" rel="noopener" href="https://yandex.uz/maps/?pt=69.24510,41.30813&amp;z=17&amp;l=map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"></path></svg>Yandex Maps</a>
+            <a id="googleLink" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=41.30813,69.24510"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"></path></svg>Google Maps</a>
+            <a id="mapLink" target="_blank" rel="noopener noreferrer" href="https://yandex.uz/maps/?pt=69.24510,41.30813&amp;z=17&amp;l=map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"></path></svg>Yandex Maps</a>
           </div>
         </div>
         <div class="order__form">
           <h2 data-i18n="form.title">Buyurtma qoldiring</h2>
           <p class="order__sub" data-i18n="form.sub">Maʼlumotlaringizni yozing — narx va muddatni aytamiz.</p>
           <ul class="checks" id="formBullets"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg>Ofisga kelmasdan boshlash mumkin</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg>Narx va muddatni oldindan aytamiz</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg>Yakuniy narxni menejer hujjatni koʻrib tasdiqlaydi</li></ul>
-          <form id="leadForm" novalidate="">
+          <form id="leadForm" method="post" novalidate="">
             <div class="field">
               <label for="fName" data-i18n="form.name">Ismingiz</label>
               <input id="fName" name="name" type="text" autocomplete="name" maxlength="80" required="" aria-describedby="eName">
@@ -240,7 +240,7 @@
                 <p class="error" id="eDoc" data-error="doc"></p>
               </div>
               <div class="field">
-                <label for="fLang" data-i18n="form.lang">Til</label>
+                <label for="fFrom" data-i18n="calc.fromNew">Qaysi tildan</label><select id="fFrom"></select></div><div class="field"><label for="fLang" data-i18n="calc.toNew">Qaysi tilga</label>
                 <select id="fLang" name="language"><option value="">Tilni tanlang</option><option value="uz">Oʻzbek</option><option value="ru">Rus</option><option value="en">Ingliz</option><option value="de">Nemis</option><option value="fr">Fransuz</option><option value="es">Ispan</option><option value="it">Italyan</option><option value="tr">Turk</option><option value="ar">Arab</option><option value="zh">Xitoy</option><option value="ko">Koreys</option><option value="ja">Yapon</option><option value="kk">Qozoq</option><option value="ky">Qirgʻiz</option><option value="tg">Tojik</option><option value="pl">Polyak</option><option value="cs">Chex</option></select>
               </div>
             </div>
